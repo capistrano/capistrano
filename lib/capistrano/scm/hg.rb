@@ -1,5 +1,6 @@
 require "capistrano/scm/plugin"
 require "securerandom"
+require "shellwords"
 
 class Capistrano::SCM::Hg < Capistrano::SCM::Plugin
   def register_hooks
@@ -50,6 +51,6 @@ class Capistrano::SCM::Hg < Capistrano::SCM::Plugin
   end
 
   def fetch_revision
-    backend.capture(:hg, "log --rev #{fetch(:branch)} --template \"{node}\n\"")
+    backend.capture(:hg, "log --rev #{fetch(:branch).to_s.shellescape} --template \"{node}\n\"")
   end
 end
