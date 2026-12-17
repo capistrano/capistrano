@@ -77,11 +77,11 @@ class Capistrano::SCM::Git < Capistrano::SCM::Plugin
   end
 
   def fetch_revision
-    backend.capture(:git, "rev-list --max-count=1 #{fetch(:branch)}")
+    backend.capture(:git, "rev-list --max-count=1 #{fetch(:branch).to_s.shellescape}")
   end
 
   def fetch_revision_time
-    backend.capture(:git, "--no-pager log -1 --pretty=format:\"%ct\" #{fetch(:branch)}")
+    backend.capture(:git, "--no-pager log -1 --pretty=format:\"%ct\" #{fetch(:branch).to_s.shellescape}")
   end
 
   def git(*args)

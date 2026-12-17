@@ -171,6 +171,14 @@ module Capistrano
       end
     end
 
+    describe "#fetch_revision with shell metacharacters in the branch" do
+      it "escapes the branch" do
+        env.set(:branch, "branch; echo pwned")
+        backend.expects(:capture).with(:git, "rev-list --max-count=1 branch\\;\\ echo\\ pwned").returns("81cec13b777ff46348693d327fc8e7832f79bf43")
+        expect(subject.fetch_revision).to eq("81cec13b777ff46348693d327fc8e7832f79bf43")
+      end
+    end
+
     describe "#fetch_revision_time" do
       it "should capture git log without a pager" do
         env.set(:branch, "branch")
